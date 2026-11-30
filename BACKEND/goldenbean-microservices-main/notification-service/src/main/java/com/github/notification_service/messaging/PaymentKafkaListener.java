@@ -14,10 +14,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
-/**
- * Consume el stream de pagos. Este servicio es solo UN consumidor del topic:
- * otros servicios pueden leer el mismo stream con otro group-id sin afectarlo.
- */
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -35,14 +32,11 @@ public class PaymentKafkaListener {
         try {
             pago = MAPPER.readValue(record.value(), RequestNotification.class);
         } catch (JacksonException e) {
-            // Mensaje corrupto: reintentar no sirve de nada, se descarta y se sigue.
             log.error("JSON invalido en {}-{} offset {}: {}",
                     record.topic(), record.partition(), record.offset(), record.value(), e);
             return;
         }
 
-        // Si el envio de correo falla, se lanza la excepcion y el DefaultErrorHandler
-        // (ver KafkaConsumerConfig) reintenta antes de seguir con el siguiente mensaje.
         mailService.sendBuyNotification(pago);
         log.info("Comprobante enviado para pago {} (particion {}, offset {})",
                 pago.getPaymentId(), record.partition(), record.offset());

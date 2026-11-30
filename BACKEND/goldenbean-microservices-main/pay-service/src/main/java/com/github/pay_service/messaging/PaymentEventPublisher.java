@@ -27,7 +27,9 @@ public class PaymentEventPublisher {
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void onPaymentCreated(PaymentCreatedEvent event) {
+
         final String json;
+        
         try {
             json = mapper.writeValueAsString(event);
         } catch (JsonProcessingException e) {

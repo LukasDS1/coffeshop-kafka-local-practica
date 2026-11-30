@@ -11,6 +11,9 @@ public record PaymentCreatedEvent(Long paymentId,String userEmail,Integer totalP
                 .map(i -> new Item(i.getCoffeeName(), i.getQuantity(), i.getPriceCLP()))
                 .toList();
         return new PaymentCreatedEvent(p.getId(), p.getUserEmail(), p.getTotalPrice(), items);
+
+        
     }
+
 
 }
