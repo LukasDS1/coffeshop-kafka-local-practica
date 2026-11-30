@@ -1,0 +1,34 @@
+/* ===== Detalle de café (solo estilo) ===== */
+.detail-page {
+  display: flex; justify-content: center; align-items: flex-start;
+  min-height: calc(100vh - 72px); padding: clamp(1rem, 4vw, 3.5rem); color: #fff;
+}
+.detail-page.detail-center { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.detail-notfound { font-family: 'Playfair Display', Georgia, serif; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+
+.detail-card {
+  width: min(100%, 980px); padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: rgba(33, 22, 17, .82); border: 1px solid rgba(216,162,100,.35); border-radius: 24px;
+  backdrop-filter: blur(14px); box-shadow: 0 28px 70px rgba(0,0,0,.45);
+}
+.detail-back { border-radius: 999px; padding: .5rem 1.2rem; margin-bottom: 1.5rem; }
+
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 2.5rem); align-items: center; }
+.detail-img {
+  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 18px; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 18px 40px rgba(0,0,0,.45);
+}
+
+.detail-title {
+  margin: 0 0 1.25rem; font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; color: #fff; text-shadow: 0 3px 16px rgba(0,0,0,.55);
+}
+.detail-section { margin-bottom: 1.25rem; padding-left: 1rem; border-left: 3px solid #d8a264; }
+.detail-label { margin: 0 0 .3rem; font-size: 1rem; font-weight: 600; color: #f0c995; }
+.detail-desc { margin: 0; font-size: 1.08rem; line-height: 1.7; color: rgba(255,255,255,.92); }
+.detail-price { margin: 0; font-size: clamp(1.7rem, 4vw, 2.2rem); font-weight: 700; color: #fff; }
+
+@media (max-width: 767.98px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-page { min-height: calc(100vh - 64px); }
+}

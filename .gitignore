@@ -1,0 +1,8 @@
+.env
+.env.local
+.env.production
+target/
+node_modules/
+dist/
+.idea/
+*.log

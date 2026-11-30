@@ -1,0 +1,72 @@
+/* ===== Panel de administración (solo estilo) ===== */
+.admin-page { padding: clamp(1.25rem, 4vw, 3rem) 0 4rem; color: #f7f3ed; }
+.admin-page .admin-shell { max-width: 1100px; }
+
+.admin-page .admin-header {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 1.5rem; text-align: left;
+}
+.admin-page .admin-title {
+  margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+  font-size: clamp(1.9rem, 4vw, 2.8rem); color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.55);
+}
+.admin-page .admin-subtitle { margin: .35rem 0 0; color: rgba(255,255,255,.78); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.admin-page .admin-count {
+  padding: .5rem 1rem; border-radius: 999px; font-weight: 600; color: #f0c995;
+  background: rgba(43,29,23,.78); border: 1px solid rgba(216,162,100,.45); backdrop-filter: blur(8px);
+}
+.admin-page .admin-count i { margin-right: .4rem; }
+
+/* Tarjetas oscuras translúcidas sobre el fondo global */
+.admin-page .admin-card {
+  margin-bottom: 1.5rem; padding: clamp(1.1rem, 3vw, 1.75rem);
+  background: rgba(33, 22, 17, .82); color: #f7f3ed;
+  border: 1px solid rgba(216,162,100,.28); border-radius: 18px;
+  backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0,0,0,.4);
+}
+.admin-page .admin-card-title {
+  display: flex; align-items: center; gap: .6rem; margin: 0 0 1.25rem;
+  font-size: 1.2rem; font-weight: 700; color: #f0c995; text-align: left;
+}
+
+/* Formulario */
+.admin-page .admin-form .form-label { margin-bottom: .35rem; font-size: .85rem; font-weight: 600; color: rgba(255,255,255,.82); }
+.admin-page .admin-form .form-control {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 12px;
+}
+.admin-page .admin-form .form-control::placeholder { color: rgba(255,255,255,.45); opacity: 1; }
+.admin-page .admin-form .form-control:focus {
+  background: rgba(255,255,255,.11); border-color: #d8a264; box-shadow: 0 0 0 .2rem rgba(216,162,100,.22);
+}
+.admin-page .admin-add-btn { padding: .7rem 1.6rem; border-radius: 999px; }
+
+/* Tabla */
+.admin-page .admin-table-wrap { border: 1px solid rgba(255,255,255,.12); border-radius: 14px; overflow: hidden; }
+.admin-page .admin-table { margin: 0; --bs-table-bg: transparent; --bs-table-hover-bg: rgba(216,162,100,.1); }
+.admin-page .admin-table thead th {
+  padding: .9rem 1rem; background: rgba(216,162,100,.16); color: #f0c995;
+  font-size: .85rem; font-weight: 700; border-bottom: 1px solid rgba(216,162,100,.35); white-space: nowrap;
+}
+.admin-page .admin-table td { padding: .8rem 1rem; vertical-align: middle; border-color: rgba(255,255,255,.08); text-align: left; }
+.admin-page .admin-table td.text-end, .admin-page .admin-table th.text-end { text-align: right; }
+.admin-page .admin-name { font-weight: 700; color: #fff; white-space: nowrap; }
+.admin-page .admin-desc { color: rgba(255,255,255,.78); min-width: 220px; }
+.admin-page .admin-price { font-weight: 700; color: #f0c995; white-space: nowrap; }
+.admin-page .admin-empty { padding: 2rem 1rem !important; text-align: center !important; color: rgba(255,255,255,.65); }
+.admin-page .coffee-img { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); }
+
+@media (max-width: 767.98px) {
+  .admin-page .admin-add-btn { width: 100%; }
+}
+
+.admin-page .admin-actions { display: inline-flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Modal de edición (se renderiza fuera de .admin-page) */
+.admin-modal .modal-content { background: #2b1d17; color: #f7f3ed; border: 1px solid rgba(216,162,100,.4); }
+.admin-modal .modal-header, .admin-modal .modal-footer { border-color: rgba(255,255,255,.12); }
+.admin-modal .modal-title { font-family: 'Playfair Display', Georgia, serif; color: #f0c995; }
+.admin-modal .btn-close { filter: invert(1); }
+.admin-modal .form-label { margin-bottom: .35rem; font-size: .85rem; font-weight: 600; color: rgba(255,255,255,.82); }
+.admin-modal .form-control { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 12px; }
+.admin-modal .form-control:focus { background: rgba(255,255,255,.11); border-color: #d8a264; box-shadow: 0 0 0 .2rem rgba(216,162,100,.22); }
+.admin-modal .form-control:disabled { opacity: .6; }

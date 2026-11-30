@@ -1,0 +1,54 @@
+/* ===== Login / Registro (solo estilo, mismo lenguaje visual que el panel admin) ===== */
+.auth-page {
+  min-height: calc(100vh - 120px); /* 120px = alto del Footer */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 3rem) 1rem;
+  color: #f7f3ed;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: clamp(1.4rem, 4vw, 2.2rem);
+  background: rgba(33, 22, 17, .84);
+  border: 1px solid rgba(216, 162, 100, .32);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+
+.auth-brand {
+  display: flex; flex-direction: column; align-items: center; gap: .35rem;
+  margin-bottom: 1.4rem; text-align: center;
+}
+.auth-brand img { width: 72px; height: 72px; object-fit: contain; }
+.auth-title {
+  margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+  font-size: 1.9rem; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+}
+.auth-subtitle { margin: 0; color: rgba(255, 255, 255, .72); font-size: .95rem; }
+
+.auth-form .form-label { margin-bottom: .35rem; font-size: .85rem; font-weight: 600; color: rgba(255, 255, 255, .82); }
+.auth-form .form-control {
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .2);
+  color: #fff; border-radius: 12px;
+}
+.auth-form .form-control::placeholder { color: rgba(255, 255, 255, .45); opacity: 1; }
+.auth-form .form-control:focus {
+  background: rgba(255, 255, 255, .11); border-color: #d8a264;
+  box-shadow: 0 0 0 .2rem rgba(216, 162, 100, .22);
+}
+.auth-form .form-control:disabled { opacity: .6; }
+
+.auth-submit { width: 100%; padding: .75rem 1.6rem; border-radius: 999px; margin-top: .4rem; }
+
+.auth-error {
+  margin: 0 0 1rem; padding: .7rem .9rem; border-radius: 12px; font-size: .9rem;
+  color: #ffd9d4; background: rgba(176, 58, 46, .28); border: 1px solid rgba(231, 111, 99, .5);
+}
+
+.auth-switch { margin: 1.25rem 0 0; text-align: center; color: rgba(255, 255, 255, .72); font-size: .92rem; }
+.auth-switch a { color: #f0c995; font-weight: 600; text-decoration: none; }
+.auth-switch a:hover { color: #fff; text-decoration: underline; }

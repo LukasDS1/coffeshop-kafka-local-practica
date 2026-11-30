@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #2c211b;
+  background: #f7f3ed;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --gb-espresso: #2b1d17;
+  --gb-coffee: #6e422b;
+  --gb-caramel: #c18a52;
+  --gb-cream: #f7f3ed;
+  --gb-paper: #fffdf9;
+  --gb-muted: #796d64;
+  --gb-border: rgba(63, 43, 31, .12);
+  --gb-shadow: 0 18px 45px rgba(47, 31, 21, .10);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  /* Fondo global: aplica a todas las páginas (catálogo, detalle, admin, etc.) */
+  background-color: #2b1d17;
+  background-image:
+    linear-gradient(rgba(35, 23, 17, .45), rgba(35, 23, 17, .65)),
+    url('./src/assets/img/fondo.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--gb-espresso);
+  font-family: 'DM Sans', sans-serif;
+}
+button, input, textarea, select { font: inherit; }
+a { color: var(--gb-coffee); transition: color .2s ease; }
+a:hover { color: var(--gb-caramel); }
+
+/* Bootstrap components: unified GoldenBean visual language */
+.navbar.bg-black {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  padding: .85rem clamp(1rem, 3vw, 2.5rem);
+  background: rgba(43, 29, 23, .96) !important;
+  border-bottom: 1px solid rgba(255,255,255,.09) !important;
+  box-shadow: 0 8px 28px rgba(27, 17, 12, .12);
+  backdrop-filter: blur(14px);
+}
+.navbar .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.45rem; letter-spacing: -.035em; }
+.navbar .navbar-brand i { color: #d9a56c; }
+.navbar .nav-link, .navbar .dropdown-toggle { padding: .65rem .9rem !important; border-radius: 999px; color: rgba(255,255,255,.82) !important; transition: background .2s ease, color .2s ease; }
+.navbar .nav-link:hover, .navbar .dropdown-toggle:hover { background: rgba(255,255,255,.09); color: #fff !important; }
+.navbar .form-control { min-height: 42px; border-radius: 999px; padding-inline: 1rem; background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.15) !important; }
+.navbar .form-control:focus { border-color: #d9a56c !important; box-shadow: 0 0 0 .2rem rgba(193,138,82,.18); }
+.navbar .btn { min-height: 42px; border-radius: 999px; padding-inline: 1rem; }
+.navbar .btn-outline-light { border-color: rgba(255,255,255,.23) !important; }
+.navbar .btn-outline-light:hover { background: #d9a56c !important; border-color: #d9a56c !important; color: #2b1d17 !important; }
+.dropdown-menu { border: 1px solid var(--gb-border); border-radius: 14px; padding: .55rem; box-shadow: var(--gb-shadow); }
+.dropdown-item { border-radius: 8px; padding: .6rem .8rem; }
+
+.btn { font-weight: 600; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-warning { background: #d8a264 !important; border-color: #d8a264 !important; color: #2b1d17 !important; }
+.btn-warning:hover { background: #e5b77e !important; border-color: #e5b77e !important; box-shadow: 0 8px 20px rgba(193,138,82,.25); }
+.btn-primary { background: var(--gb-coffee); border-color: var(--gb-coffee); }
+.btn-primary:hover { background: var(--gb-espresso); border-color: var(--gb-espresso); }
+.form-control, .form-select { border-radius: 12px; border-color: #e4d9cd; padding: .7rem .9rem; }
+.form-control:focus, .form-select:focus { border-color: #c18a52; box-shadow: 0 0 0 .2rem rgba(193,138,82,.16); }
+.card { border: 1px solid var(--gb-border); border-radius: 18px; overflow: hidden; background: var(--gb-paper); box-shadow: 0 5px 22px rgba(47,31,21,.045); transition: transform .22s ease, box-shadow .22s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: var(--gb-shadow); }
+.card .card-title { color: var(--gb-espresso); font-weight: 700; }
+.modal-content { border: 1px solid rgba(63,43,31,.12); border-radius: 20px; overflow: hidden; box-shadow: 0 24px 80px rgba(27,17,12,.25); }
+.modal-header, .modal-footer { border-color: var(--gb-border); }
+
+@media (max-width: 991.98px) {
+  .navbar .navbar-collapse { padding-top: 1rem; }
+  .navbar .navbar-nav { gap: .15rem; }
+  .navbar .d-flex { flex-wrap: wrap; gap: .5rem; padding-top: .7rem; }
+  .navbar .d-flex .form-control { flex: 1 1 100%; margin: 0 !important; }
+  .navbar .d-flex .btn { margin-left: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Nombres de cafés en el catálogo: blanco con sombra para que se lean sobre la tarjeta */
+.card .card-title.gb-card-title {
+  color: #fff;
+  font-size: 1.25rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .85), 0 0 14px rgba(0, 0, 0, .6);
+}
+
+/* SweetAlert2 con la identidad de GoldenBean */
+.swal2-container { z-index: 2000; }
+.gb-swal-popup { border: 1px solid rgba(216, 162, 100, .4); border-radius: 20px; font-family: 'DM Sans', sans-serif; }
+.gb-swal-title { font-family: 'Playfair Display', Georgia, serif; color: #fff; }
+.gb-swal-confirm { color: #2b1d17 !important; font-weight: 700; border-radius: 999px !important; }
+.gb-swal-cancel { font-weight: 600; border-radius: 999px !important; }
